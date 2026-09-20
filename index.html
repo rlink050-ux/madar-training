@@ -45,6 +45,10 @@
     const app=document.getElementById('app'), toast=document.getElementById('toast');
     const showToast=(text)=>{toast.textContent=text;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2500)};
     const go=(page)=>{document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});};
+    // عند فتح رابط الموقع نعرض الواجهة الرئيسية ولا نعيد أي نافذة تعديل محفوظة من المتصفح.
+    const openLandingPage=()=>{go('home');['course-modal','instructor-modal','instructor-edit-modal'].forEach(id=>{const modal=document.getElementById(id);if(modal){modal.hidden=true;modal.style.display='none';}});};
+    openLandingPage();
+    window.addEventListener('pageshow',openLandingPage);
     document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
     document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
     document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');const f=b.dataset.filter;document.querySelectorAll('#course-list .course').forEach(c=>c.style.display=(f==='all'||c.dataset.kind.includes(f))?'block':'none');}));
