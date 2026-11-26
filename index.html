@@ -38,6 +38,15 @@
     @media(max-width:1000px){.app{padding:16px 20px 50px}.brand-note{display:none}.nav{order:3;width:100%;flex-basis:100%}.profile{margin-inline-start:auto}.hero{padding:45px 30px;min-height:350px}}
     @media(max-width:600px){.app{padding:12px}.top{padding:14px}.nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.nav button{white-space:nowrap}.profile{width:auto;flex-wrap:wrap}.hero{min-height:330px;padding:28px 24px;background-position:center}.hero h1{font-size:31px}.hero p{font-size:15px}.stats{grid-template-columns:repeat(2,1fr)}.cards,.test-grid{grid-template-columns:1fr}.cover{height:160px}.site-footer div{flex-wrap:wrap}}
   </style>
+  <style>
+    .top{gap:16px}.nav{flex:1 1 100%;order:3;justify-content:flex-start;align-items:center;gap:6px;padding:7px;background:#f2f7f5;border:1px solid #e3eeea;border-radius:16px}
+    .nav button{position:relative;flex:1;min-height:44px;padding:10px 12px;border:0;border-radius:11px;color:#58716f;font-weight:700;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
+    .nav button:hover{background:#e2f0ea;color:#125950}.nav button.active{background:#fff;color:#125e58;box-shadow:0 3px 12px #163d3017}
+    .nav button.active::after{content:'';position:absolute;bottom:5px;right:40%;left:40%;height:3px;border-radius:4px;background:#4eae95}
+    .nav #admin-nav{flex:0 0 auto;min-width:135px;margin-inline-start:8px;padding:10px 17px;background:#174c50;color:#fff;box-shadow:0 5px 14px #174c5024}
+    .nav #admin-nav::before{content:'⚙';margin-inline-end:8px;font-size:15px}.nav #admin-nav:hover,.nav #admin-nav.active{background:#126960;color:#fff}.nav #admin-nav.active::after{background:#a5e2c5}
+    @media(max-width:760px){.nav{justify-content:flex-start;overflow-x:auto;scrollbar-width:thin;padding:6px}.nav button{flex:0 0 auto;padding:10px 13px}.nav #admin-nav{min-width:auto}.top .profile{width:auto}}
+  </style>
 </head>
 <body>
 <main class="app" id="app">
