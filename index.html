@@ -207,12 +207,29 @@
       const email = document.getElementById('auth-email').value.trim();
       const password = document.getElementById('auth-password').value;
       if (registering) {
-        const { error } = await database.auth.signUp({ email, password, options: { data: { full_name: authName.value.trim() || email.split('@')[0] } } });
-        if (error) { alert(error.message); return; }
-        alert('تم إنشاء الحساب. تحقق من بريدك الإلكتروني ثم سجّل الدخول.'); setModalMode(false); return;
+        const { data, error } = await database.auth.signUp({ email, password, options: { data: { full_name: authName.value.trim() || email.split('@')[0] } } });
+        if (error) {
+          if (error.code === 'user_already_exists' || /already registered|already exists/i.test(error.message)) alert('هذا البريد مسجّل مسبقًا. سجّل الدخول بكلمة المرور الخاصة بحسابك.');
+          else if (error.code === 'over_email_send_rate_limit' || error.status === 429) alert('تم إرسال عدد كبير من الطلبات. يرجى الانتظار قليلًا ثم المحاولة مجددًا.');
+          else alert('تعذّر إنشاء الحساب: ' + error.message);
+          return;
+        }
+        if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+          alert('قد يكون هذا البريد مسجّلًا مسبقًا. جرّب تسجيل الدخول أو تحقق من رسالة تأكيد البريد.');
+        } else if (data.session) {
+          closeAuth(); await updateAccount(); alert('تم إنشاء الحساب وتسجيل دخولك بنجاح. يمكنك الآن طلب الالتحاق بالدورة.'); return;
+        } else {
+          alert('إذا كان البريد صالحًا ومتاحًا، تحقق من رسالة التأكيد في بريدك، ثم سجّل الدخول.');
+        }
+        setModalMode(false); return;
       }
       const { error } = await database.auth.signInWithPassword({ email, password });
-      if (error) { alert(error.message); return; }
+      if (error) {
+        if (error.code === 'invalid_credentials' || /invalid login credentials/i.test(error.message)) alert('البريد الإلكتروني أو كلمة المرور غير صحيحة. تأكد من بياناتك، وإذا كان لديك حساب سابق فاستخدم كلمة مروره.');
+        else if (error.code === 'email_not_confirmed' || /email not confirmed/i.test(error.message)) alert('يرجى تأكيد بريدك الإلكتروني أولًا من خلال الرسالة المرسلة إليك، ثم حاول تسجيل الدخول.');
+        else alert('تعذّر تسجيل الدخول: ' + error.message);
+        return;
+      }
       closeAuth(); await updateAccount();
       if (adminEntry) {
         if (currentProfile && currentProfile.role === 'admin') { document.getElementById('admin-nav').click(); }
